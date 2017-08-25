@@ -44,3 +44,33 @@ type Request struct {
     "Message": "{\"0\":{\"ID\":0,\"Name\":\"test\",\"Executable\":\"Minecraft\",\"Status\":0,\"MaxCpuUtilizatioRate\":20,\"MaxMem\":120,\"MaxHardDiskCapacity\":10240,\"MaxHardDiskReadSpeed\":50,\"MaxHardDiskWriteSpeed\":50,\"MaxUnusedUpBandwidth\":100,\"MaxUsingUpBandwidth\":100,\"Expire\":1503097141}}"
 }
 ```
+# 请求接口列表
+说明:在请求这些接口的时候,Method字段设置为接口名称如  List 会触发对于这个接口的调用.<br />
+请在发送json时将整个json全部发送,请不要缺省任何字段,若不使用该字段,请设置为Zero Value(零值)<br />
+
+---------------------
+### List
+List操作会从Daemon得到一个服务器的列表. 这个列表会以json格式进行返回.
+比如:
+```json
+{
+    "Status": 0,
+    "Message": {
+        "0": {
+            "ID": 0,
+            "Name": "Test",
+            "Executable": "",
+            "Status": 0,
+            "MaxCpuUtilizatioRate": 1,
+            "MaxMem": 1024,
+            "MaxHardDiskCapacity": 0,
+            "MaxHardDiskReadSpeed": 50,
+            "MaxHardDiskWriteSpeed": 50,
+            "MaxUnusedUpBandwidth": 100,
+            "MaxUsingUpBandwidth": 100,
+            "Expire": 1503649053
+        }
+    }
+}
+```
+List不包含任何其他参数,传入参数可以随便乱写,但最好不要缺省!<br />
